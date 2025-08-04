@@ -1,0 +1,63 @@
+{
+  "ui": {
+    "required_patterns": {
+      "signal-based-state": "use signal() for reactive state management in components",
+      "standalone-components": "all components must be standalone with imports array",
+      "protected-component-members": "component properties and methods use protected accessibility",
+      "template-control-flow": "use @if/@else control flow syntax instead of *ngIf"
+    },
+    "architectural_constraints": {
+      "signal-based-state": "Components must use Angular signals for reactive state instead of traditional property binding",
+      "standalone-components": "Components must be standalone and not rely on NgModules",
+      "template-control-flow": "Templates must use the new Angular control flow syntax (@if, @else) rather than structural directives",
+      "protected-accessibility": "Component members should be marked as protected when accessed from templates"
+    }
+  },
+  "data-layer": {
+    "required_patterns": {
+      "resource-api": "use resource() and ResourceRef for async data fetching",
+      "injectable-services": "use @Injectable with providedIn: 'root' for services",
+      "signal-reactive-params": "async operations must react to signal changes as parameters"
+    },
+    "architectural_constraints": {
+      "resource-api": "All async data fetching must use Angular's resource API instead of observables or promises",
+      "injectable-services": "Services must be injectable and provided at root level",
+      "fetch-api": "HTTP requests must use native fetch API rather than Angular HttpClient",
+      "error-handling": "Async operations must include proper error handling that integrates with resource status"
+    }
+  },
+  "routing": {
+    "required_patterns": {
+      "standalone-routing": "use provideRouter with routes array",
+      "router-outlet": "components must import RouterOutlet when routing is needed"
+    },
+    "architectural_constraints": {
+      "standalone-routing": "Routing must be configured through provideRouter in app config, not through RouterModule",
+      "minimal-routing": "Current architecture supports basic routing setup but implements no actual routes"
+    }
+  },
+  "dependency-injection": {
+    "required_patterns": {
+      "constructor-injection": "inject dependencies through constructor parameters",
+      "provider-configuration": "configure providers in ApplicationConfig",
+      "zoneless-change-detection": "use provideZonelessChangeDetection for performance"
+    },
+    "architectural_constraints": {
+      "constructor-injection": "Services must be injected through constructor parameters, not using inject() function",
+      "provider-configuration": "All providers must be configured in the ApplicationConfig providers array",
+      "zoneless-change-detection": "Application must use zoneless change detection for optimal performance"
+    }
+  },
+  "testing": {
+    "required_patterns": {
+      "testbed-configuration": "use TestBed.configureTestingModule for component testing",
+      "zoneless-testing": "provide zoneless change detection in test configuration",
+      "jasmine-framework": "use Jasmine testing framework with describe/it structure"
+    },
+    "architectural_constraints": {
+      "testbed-configuration": "Tests must configure TestBed with component imports and required providers",
+      "zoneless-testing": "Test configurations must include provideZonelessChangeDetection",
+      "basic-testing": "Tests follow basic creation and rendering patterns but lack comprehensive coverage"
+    }
+  }
+}
