@@ -1,0 +1,7 @@
+<button 
+  class="rating-button" 
+  [class.selected]="isSelected()"
+  (click)="onThumbClick()"
+  [attr.aria-label]="ariaLabel">
+  {{emoji}}
+</button>

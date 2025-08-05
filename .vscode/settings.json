@@ -1,0 +1,10 @@
+{
+  "chat.mcp.serverSampling": {
+    "dad-joker2/.vscode/mcp.json: github": {
+      "allowedModels": [
+        "github.copilot-chat/gpt-4.1",
+        "github.copilot-chat/claude-sonnet-4"
+      ]
+    }
+  }
+}

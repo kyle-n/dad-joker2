@@ -9,3 +9,18 @@
 }
 
 <button (click)="incrementClickCount()">Get Another Joke</button>
+
+@if (showRatingButtons()) {
+  <div class="rating-buttons">
+    <app-reaction-thumb 
+      direction="up"
+      [isSelected]="selectedRating() === 'up'"
+      (thumbClick)="rateJoke($event)">
+    </app-reaction-thumb>
+    <app-reaction-thumb 
+      direction="down"
+      [isSelected]="selectedRating() === 'down'"
+      (thumbClick)="rateJoke($event)">
+    </app-reaction-thumb>
+  </div>
+}
